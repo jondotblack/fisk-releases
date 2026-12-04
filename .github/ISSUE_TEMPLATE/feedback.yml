@@ -1,0 +1,48 @@
+name: Feedback
+description: A feature request, a friction point or an error in Fisk.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public, so leave out the names of clients, people and repos, and anything private, in what you write and in screenshots.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind?
+      options:
+        - A feature request
+        - A friction point or an idea for improvement
+        - An error or a bug
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us about it
+      description: What happened, or what you'd like. For an error, the steps to see it. You can drop screenshots in, once anything private is cropped out.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Fisk version
+      description: Fisk fills this in.
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      description: The macOS version, and Apple silicon or Intel. Fisk fills this in on the desktop.
+  - type: dropdown
+    id: github
+    attributes:
+      label: GitHub
+      description: Which GitHub your workspace is on.
+      options:
+        - GitHub.com
+        - GitHub Enterprise Server
+  - type: input
+    id: enterprise
+    attributes:
+      label: GitHub Enterprise Server version
+      description: Only the version, such as 3.19, never its address. Leave it empty on GitHub.com.
